@@ -151,7 +151,8 @@ def m_velt(t):
 def m_meridian(t):
     g = f'<circle cx="484" cy="150" r="92" fill="{t["accent"]}"/><g fill="none" stroke="{t["surface"]}" stroke-width="4">'
     g += "".join(f'<ellipse cx="484" cy="150" rx="{r}" ry="92"/>' for r in (30, 64)) + '<path d="M484 58V242M392 150H576M405 104H563M405 196H563"/></g>'
-    return g + f'<g class="orbit">{octa(484, 40, 20, t["hot"], 5)}</g>'
+    g += f'<g class="orbit">{octa(484, 40, 20, t["hot"], 5)}</g>'
+    return f'<g transform="translate(484 150) scale(.85) translate(-484 -150)">{g}</g>'
 def m_repx(t):
     g = ""
     for i, h in enumerate((58, 84, 72, 112, 134, 168)):
